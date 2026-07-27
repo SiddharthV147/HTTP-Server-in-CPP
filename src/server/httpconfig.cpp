@@ -23,6 +23,6 @@ void ServerConfig::loadConfig(UserArguments userarguments) {
   this->buffer_size = defaults["server"]["buffer_size"].value_or(4096);
 
   // multithreading configurations
-  this->thread_pool_size = (userarguments.thread_pool_size != 0) ? userarguments.thread_pool_size : defaults["server"]["thread_pool_size"].value_or(6);
+  this->thread_pool_size = (userarguments.thread_pool_size > 0) ? static_cast<unsigned int>(userarguments.thread_pool_size) : defaults["server"]["thread_pool_size"].value_or(6);
 }
 
