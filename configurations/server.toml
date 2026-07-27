@@ -1,0 +1,5 @@
+[server]
+host = "127.0.0.1"
+port = 8019
+thread_pool_size = 6
+buffer_size = 4096

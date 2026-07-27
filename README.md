@@ -1,0 +1,3 @@
+- 1 thread for decoupled logging
+- 2 threads for request parsing
+- 2 thread for handling 
