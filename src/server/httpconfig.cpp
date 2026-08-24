@@ -2,6 +2,7 @@
 
 #include "./httpconfig.hpp"
 #include "userarguments.hpp"
+#include "../utils/errors/error.hpp"
 
 #include <toml++/toml.h>
 

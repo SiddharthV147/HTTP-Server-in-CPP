@@ -1,5 +1,5 @@
-#ifndef ERROR_H
-#define ERROR_H
+#ifndef Error_h
+#define Error_h
 
 #include "error_type.hpp"
 #include <cstddef>
@@ -7,7 +7,7 @@
 #include <format>
 
 struct Error {
-  ErrorType errorType;
+  ErrorType errortype;
   std::string message;
   std::string error_path;
   size_t line{0};
@@ -15,10 +15,16 @@ struct Error {
 
   [[nodiscard]] std::string format() const {
     if(line > 0) {
-      return std::format("Line {}:{} | Path : {} | \n Error : {}", line, column, error_path, message);
+      return std::format(
+          "line {}:{} | path : {} | \n error : {}", 
+          line, column, error_path, message
+          );
     }
-    return std::format("Path : {} | \n Error : {}", error_path, message);
+    return std::format(
+        "path : {} | error : {}", 
+        error_path, message
+        );
   }
 };
 
-#endif // !ERROR_H
+#endif // !error_h

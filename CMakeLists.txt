@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.16)
 project(HttpServer CXX)
 
-set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 include(FetchContent)
@@ -25,7 +25,8 @@ file(GLOB_RECURSE SOURCES CONFIGURE_DEPENDS
     "${CMAKE_SOURCE_DIR}/src/*.cpp"
 )
 
-add_executable(http_server ${SOURCES})
+add_executable(http_server ${SOURCES}
+        src/main.cpp)
 
 target_link_libraries(http_server PRIVATE 
   CLI11::CLI11
